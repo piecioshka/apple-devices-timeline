@@ -125,7 +125,7 @@ export const devices: Device[] = [
     line: 'HomePod mini',
     thumbnail: 'homepod-mini',
     announcedAt: '2026-10-13',
-    url: 'https://www.apple.com/homepod-mini/',
+    url: 'https://support.apple.com/en-us/149360',
     highlight: {
       en: 'S10 chip, a Sound Glow top that lights up with the music, five new colors and four-speaker surround with Apple TV; Siri AI comes in a later update.',
       pl: 'Czip S10, podświetlana góra Sound Glow pulsująca z muzyką, pięć nowych kolorów i dźwięk przestrzenny z czterech głośników z Apple TV; Siri AI przyjdzie w późniejszej aktualizacji.',
@@ -138,7 +138,7 @@ export const devices: Device[] = [
     line: 'Apple TV',
     thumbnail: 'apple-tv',
     announcedAt: '2026-10-13',
-    url: 'https://www.apple.com/apple-tv-4k/',
+    url: 'https://support.apple.com/en-us/149359',
     highlight: {
       en: 'A19 chip, far-field microphones for hands-free Siri AI, an AV1 decoder and a Siri Remote you can find with Find My.',
       pl: 'Czip A19, mikrofony dalekiego zasięgu do Siri AI bez pilota, dekoder AV1 i pilot Siri Remote do odnalezienia w Find My.',
