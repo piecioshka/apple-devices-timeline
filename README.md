@@ -67,6 +67,10 @@ Coverage starts on 8 January 2008 with the Mac Pro and Xserve of that year and r
 
 Setup, scripts, tests, deployment and the dataset format: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Disclaimer ⚠️
+
+An independent, unofficial project, not affiliated with or endorsed by Apple Inc. Apple and the product names are trademarks of Apple Inc., registered in the U.S. and other countries.
+
 ## License 📄
 
 [The MIT License](https://piecioshka.mit-license.org) @ 2026

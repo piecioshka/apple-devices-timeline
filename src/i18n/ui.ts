@@ -57,6 +57,7 @@ interface Dictionary {
   /** Compact count of rumored models in the product-line index. */
   rumorsShort: PluralForms;
   footer: string;
+  disclaimer: string;
   themeLabel: string;
   themeSystem: string;
   themeLight: string;
@@ -121,6 +122,8 @@ export const UI: Record<Locale, Dictionary> = {
     rumorsShort: ['rumor', 'rumors'],
     footer:
       'Announcement dates follow Apple Newsroom. Devices announced on the same day are listed together; a filled marker means a keynote, a hollow one a press release.',
+    disclaimer:
+      'An independent, unofficial project, not affiliated with or endorsed by Apple Inc. Apple and the product names are trademarks of Apple Inc., registered in the U.S. and other countries.',
     themeLabel: 'Theme',
     themeSystem: 'System',
     themeLight: 'Light',
@@ -187,6 +190,8 @@ export const UI: Record<Locale, Dictionary> = {
     rumorsShort: ['plotka', 'plotki', 'plotek'],
     footer:
       'Daty zapowiedzi pochodzą z Apple Newsroom. Urządzenia zapowiedziane tego samego dnia są zebrane razem; pełny znacznik oznacza keynote, pusty komunikat prasowy.',
+    disclaimer:
+      'Niezależny, nieoficjalny projekt, niezwiązany z Apple Inc. i niezatwierdzony przez tę firmę. Apple i nazwy produktów są znakami towarowymi Apple Inc. zarejestrowanymi w USA i innych krajach.',
     themeLabel: 'Motyw',
     themeSystem: 'Systemowy',
     themeLight: 'Jasny',
