@@ -27,7 +27,7 @@ const ui = UI[locale];
           <li class:list={['launch', { keynote: Boolean(launch.event) }]}>
             <h3 class="launch-heading">
               <time datetime={launch.date} class="date">
-                {formatLaunchDate(launch.date, ui.dateLocale)}
+                {formatLaunchDate(launch.date)}
               </time>
               <span class="event">{launch.event ?? ui.pressRelease}</span>
             </h3>

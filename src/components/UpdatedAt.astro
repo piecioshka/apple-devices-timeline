@@ -6,17 +6,15 @@ interface Props {
   label: string;
   /** ISO instant in UTC (`DATA_UPDATED_AT`). */
   instant: string;
-  /** BCP 47 locale of the date, e.g. "en-GB". */
-  dateLocale: string;
 }
 
-const { label, instant, dateLocale } = Astro.props;
+const { label, instant } = Astro.props;
 ---
 
 <p class="updated">
   {label}:{' '}
-  <time datetime={instant} data-local-time data-locale={dateLocale}>
-    {formatDateTime(instant, dateLocale)}
+  <time datetime={instant} data-local-time>
+    {formatDateTime(instant)}
   </time>
 </p>
 
@@ -28,9 +26,8 @@ const { label, instant, dateLocale } = Astro.props;
   for (const time of document.querySelectorAll<HTMLTimeElement>(
     'time[data-local-time]',
   )) {
-    const locale = time.dataset.locale;
-    if (!time.dateTime || !locale) continue;
-    time.textContent = formatDateTime(time.dateTime, locale, null);
+    if (!time.dateTime) continue;
+    time.textContent = formatDateTime(time.dateTime, null);
   }
 </script>
 

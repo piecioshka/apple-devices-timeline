@@ -63,7 +63,6 @@ interface Dictionary {
   themeLight: string;
   themeDark: string;
   languageLabel: string;
-  dateLocale: string;
   notFoundTitle: string;
   notFoundBody: string;
   notFoundLink: string;
@@ -129,7 +128,6 @@ export const UI: Record<Locale, Dictionary> = {
     themeLight: 'Light',
     themeDark: 'Dark',
     languageLabel: 'Language',
-    dateLocale: 'en-GB',
     notFoundTitle: 'Page not found',
     notFoundBody: 'There is nothing at this address.',
     notFoundLink: 'Back to the timeline',
@@ -197,7 +195,6 @@ export const UI: Record<Locale, Dictionary> = {
     themeLight: 'Jasny',
     themeDark: 'Ciemny',
     languageLabel: 'Język',
-    dateLocale: 'pl',
     notFoundTitle: 'Nie ma takiej strony',
     notFoundBody: 'Pod tym adresem nic nie ma.',
     notFoundLink: 'Wróć do osi czasu',

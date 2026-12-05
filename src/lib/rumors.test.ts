@@ -116,8 +116,8 @@ describe('groupByWindow', () => {
 
 describe('formatWindow', () => {
   it('formats a month with its year', () => {
-    expect(formatWindow('2026-10', 'en')).toBe('October 2026');
-    expect(formatWindow('2026-10', 'pl')).toBe('październik 2026');
+    expect(formatWindow('2026-10', 'en')).toBe('2026-10');
+    expect(formatWindow('2026-10', 'pl')).toBe('2026-10');
   });
 
   it('spells out half-years', () => {

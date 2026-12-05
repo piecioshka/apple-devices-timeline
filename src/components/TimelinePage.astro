@@ -82,11 +82,7 @@ const jsonLd = serializeJsonLd([
         <strong>{years.length}</strong> {plural(locale, years.length, ui.years)}
       </span>
     </p>
-    <UpdatedAt
-      label={ui.updatedLabel}
-      instant={DATA_UPDATED_AT}
-      dateLocale={ui.dateLocale}
-    />
+    <UpdatedAt label={ui.updatedLabel} instant={DATA_UPDATED_AT} />
     <div class="years">
       <YearNav label={ui.jumpToYear} years={years.map((year) => year.year)} />
     </div>

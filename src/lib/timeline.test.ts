@@ -4,7 +4,6 @@ import {
   buildTimeline,
   filterByCategory,
   formatDateTime,
-  formatFullDate,
   formatLaunchDate,
   sortNewestFirst,
   yearRange,
@@ -103,54 +102,41 @@ describe('yearRange', () => {
   });
 });
 
-describe('formatFullDate', () => {
-  it('formats an ISO date with day, month name and year', () => {
-    expect(formatFullDate('2026-09-09')).toBe('9 September 2026');
-    expect(formatFullDate('2026-09-09', 'pl')).toBe('9 września 2026');
-  });
-});
-
 describe('formatDateTime', () => {
-  it('formats an ISO instant as a full date and the time in UTC', () => {
-    expect(formatDateTime('2026-09-09T14:10:00Z')).toBe(
-      '9 September 2026, 14:10 UTC',
-    );
-    expect(formatDateTime('2026-09-09T14:10:00Z', 'pl')).toBe(
-      '9 września 2026, 14:10 UTC',
-    );
+  it('formats an instant as ISO date and 24-hour time in UTC by default', () => {
+    expect(formatDateTime('2026-09-09T14:10:00Z')).toBe('2026-09-09 14:10 UTC');
   });
 
   it('shows the UTC calendar day, whatever the offset of the input', () => {
     expect(formatDateTime('2026-09-10T01:30:00+02:00')).toBe(
-      '9 September 2026, 23:30 UTC',
+      '2026-09-09 23:30 UTC',
     );
   });
 
   it('shifts the date and the time into the given zone', () => {
-    expect(formatDateTime('2026-09-09T22:10:00Z', 'en-GB', 'Asia/Tokyo')).toBe(
-      '10 September 2026, 07:10 GMT+9',
+    expect(formatDateTime('2026-09-09T22:10:00Z', 'Asia/Tokyo')).toBe(
+      '2026-09-10 07:10 GMT+9',
     );
-    expect(formatDateTime('2026-09-09T14:10:00Z', 'pl', 'Europe/Warsaw')).toBe(
-      '9 września 2026, 16:10 CEST',
+    expect(formatDateTime('2026-09-09T14:10:00Z', 'Europe/Warsaw')).toBe(
+      '2026-09-09 16:10 GMT+2',
     );
+  });
+
+  it('pads midnight hours and single-digit days', () => {
+    expect(formatDateTime('2026-01-05T00:05:00Z')).toBe('2026-01-05 00:05 UTC');
   });
 
   it('uses the local zone of the runtime when the zone is null', () => {
     const local = new Intl.DateTimeFormat().resolvedOptions().timeZone;
-    expect(formatDateTime('2026-09-09T14:10:00Z', 'en-GB', null)).toBe(
-      formatDateTime('2026-09-09T14:10:00Z', 'en-GB', local),
+    expect(formatDateTime('2026-09-09T14:10:00Z', null)).toBe(
+      formatDateTime('2026-09-09T14:10:00Z', local),
     );
   });
 });
 
 describe('formatLaunchDate', () => {
-  it('formats an ISO date as day and month name', () => {
-    expect(formatLaunchDate('2026-03-03')).toBe('3 March');
-    expect(formatLaunchDate('2024-09-09')).toBe('9 September');
-  });
-
-  it('localizes the month name', () => {
-    expect(formatLaunchDate('2024-09-09', 'pl')).toBe('9 września');
-    expect(formatLaunchDate('2026-03-03', 'pl')).toBe('3 marca');
+  it('keeps the ISO date as is', () => {
+    expect(formatLaunchDate('2026-03-03')).toBe('2026-03-03');
+    expect(formatLaunchDate('2024-09-09')).toBe('2024-09-09');
   });
 });

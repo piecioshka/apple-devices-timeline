@@ -67,90 +67,49 @@ export function yearRange(devices: Device[]): YearRange | null {
   return { first: Math.min(...years), last: Math.max(...years) };
 }
 
-const dateFormats = new Map<string, Intl.DateTimeFormat>();
-
-function launchDateFormat(locale: string): Intl.DateTimeFormat {
-  let format = dateFormats.get(locale);
-  if (!format) {
-    format = new Intl.DateTimeFormat(locale, {
-      day: 'numeric',
-      month: 'long',
-      timeZone: 'UTC',
-    });
-    dateFormats.set(locale, format);
-  }
-  return format;
+/** Label of an announcement date: the ISO date itself (YYYY-MM-DD). */
+export function formatLaunchDate(isoDate: string): string {
+  return isoDate;
 }
 
-/** Day and month name of an ISO date in the given BCP 47 locale. */
-export function formatLaunchDate(isoDate: string, locale = 'en-GB'): string {
-  return launchDateFormat(locale).format(new Date(`${isoDate}T00:00:00Z`));
-}
+const pad = (value: number) => String(value).padStart(2, '0');
 
-const fullDateFormats = new Map<string, Intl.DateTimeFormat>();
+const zoneFormats = new Map<string, Intl.DateTimeFormat>();
 
-function fullDateFormat(locale: string): Intl.DateTimeFormat {
-  let format = fullDateFormats.get(locale);
+function zoneFormat(timeZone: string | null): Intl.DateTimeFormat {
+  const key = timeZone ?? '';
+  let format = zoneFormats.get(key);
   if (!format) {
-    format = new Intl.DateTimeFormat(locale, {
-      day: 'numeric',
-      month: 'long',
+    format = new Intl.DateTimeFormat('en-US', {
       year: 'numeric',
-      timeZone: 'UTC',
+      month: 'numeric',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+      hourCycle: 'h23',
+      timeZoneName: 'short',
+      timeZone: timeZone ?? undefined,
     });
-    fullDateFormats.set(locale, format);
+    zoneFormats.set(key, format);
   }
   return format;
-}
-
-/** Day, month name and year of an ISO date in the given BCP 47 locale. */
-export function formatFullDate(isoDate: string, locale = 'en-GB'): string {
-  return fullDateFormat(locale).format(new Date(`${isoDate}T00:00:00Z`));
-}
-
-interface DateTimeFormats {
-  date: Intl.DateTimeFormat;
-  time: Intl.DateTimeFormat;
-}
-
-const dateTimeFormats = new Map<string, DateTimeFormats>();
-
-function dateTimeFormat(locale: string, timeZone: string | null) {
-  const key = `${locale}|${timeZone ?? ''}`;
-  let formats = dateTimeFormats.get(key);
-  if (!formats) {
-    const zone = timeZone ?? undefined;
-    formats = {
-      date: new Intl.DateTimeFormat(locale, {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        timeZone: zone,
-      }),
-      time: new Intl.DateTimeFormat(locale, {
-        hour: '2-digit',
-        minute: '2-digit',
-        hourCycle: 'h23',
-        timeZone: zone,
-        timeZoneName: 'short',
-      }),
-    };
-    dateTimeFormats.set(key, formats);
-  }
-  return formats;
 }
 
 /**
- * Full date and the time of day of an ISO instant in the given BCP 47 locale
- * and IANA time zone, e.g. "9 September 2026, 14:10 UTC". Pass `null` as the
- * zone to use the runtime's own: the visitor's zone in the browser.
+ * ISO date and 24-hour time of an instant in an IANA time zone, with the
+ * zone's short name: "2026-12-05 14:10 UTC". Pass `null` as the zone to use
+ * the runtime's own: the visitor's zone in the browser.
  */
 export function formatDateTime(
   isoInstant: string,
-  locale = 'en-GB',
   timeZone: string | null = 'UTC',
 ): string {
-  const instant = new Date(isoInstant);
-  const { date, time } = dateTimeFormat(locale, timeZone);
-  return `${date.format(instant)}, ${time.format(instant)}`;
+  const parts = Object.fromEntries(
+    zoneFormat(timeZone)
+      .formatToParts(new Date(isoInstant))
+      .map((part) => [part.type, part.value]),
+  );
+  const date = `${parts.year}-${pad(Number(parts.month))}-${pad(Number(parts.day))}`;
+  const time = `${pad(Number(parts.hour))}:${parts.minute}`;
+  return `${date} ${time} ${parts.timeZoneName}`;
 }

@@ -76,29 +76,12 @@ export function groupByWindow(rumors: Rumor[]): RumorGroup[] {
   return groups;
 }
 
-const monthFormats = new Map<string, Intl.DateTimeFormat>();
-
-function monthFormat(locale: string): Intl.DateTimeFormat {
-  let format = monthFormats.get(locale);
-  if (!format) {
-    format = new Intl.DateTimeFormat(locale, {
-      month: 'long',
-      year: 'numeric',
-      timeZone: 'UTC',
-    });
-    monthFormats.set(locale, format);
-  }
-  return format;
-}
-
-/** Human-readable window, e.g. "October 2026", "First half of 2027", "2028". */
+/** Human-readable window, e.g. "2026-10", "First half of 2027", "2028". */
 export function formatWindow(window: string, locale: Locale): string {
   const { year, month, half } = parseWindow(window);
   const ui = UI[locale];
   if (month) {
-    return monthFormat(ui.dateLocale).format(
-      new Date(Date.UTC(year, month - 1)),
-    );
+    return `${year}-${String(month).padStart(2, '0')}`;
   }
   if (half) return ui.halfYear(half, year);
   return String(year);

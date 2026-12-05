@@ -3,7 +3,6 @@ import { DATA_UPDATED_ON } from '@/data/meta';
 import type { Rumor } from '@/data/rumors';
 import { UI, plural, type Locale } from '@/i18n/ui';
 import { formatWindow, groupByWindow } from '@/lib/rumors';
-import { formatFullDate } from '@/lib/timeline';
 import RumorCard from './RumorCard.astro';
 
 interface Props {
@@ -27,9 +26,7 @@ const groups = groupByWindow(rumors);
   </div>
 
   <div class="content">
-    <p class="intro">
-      {ui.rumorsIntro(formatFullDate(DATA_UPDATED_ON, ui.dateLocale))}
-    </p>
+    <p class="intro">{ui.rumorsIntro(DATA_UPDATED_ON)}</p>
     <ol class="windows">
       {groups.map((group) => (
         <li class="window">

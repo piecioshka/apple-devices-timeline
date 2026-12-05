@@ -197,7 +197,7 @@ test('home page dates the list and previews rumored devices', async ({
     /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/,
   );
   await expect(updated).toHaveText(
-    /^\d{1,2} [A-Z][a-z]+ \d{4}, \d{2}:\d{2} [A-Z][A-Za-z+-]*\d*$/,
+    /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} [A-Z][A-Za-z+-]*\d*$/,
   );
 
   const rumors = page.getByRole('region', { name: 'Rumors' });
@@ -315,7 +315,7 @@ test.describe('in a visitor time zone', () => {
     const instant = await updated.getAttribute('datetime');
     expect(instant).not.toBeNull();
     await expect(updated).toHaveText(
-      formatDateTime(instant ?? '', 'pl', 'Europe/Warsaw'),
+      formatDateTime(instant ?? '', 'Europe/Warsaw'),
     );
     await expect(updated).not.toHaveText(/UTC$/);
   });
@@ -329,7 +329,7 @@ test.describe('without JavaScript', () => {
 
     const updated = page.locator('header time');
     const instant = await updated.getAttribute('datetime');
-    await expect(updated).toHaveText(formatDateTime(instant ?? '', 'en-GB'));
+    await expect(updated).toHaveText(formatDateTime(instant ?? ''));
     await expect(updated).toHaveText(/UTC$/);
   });
 });

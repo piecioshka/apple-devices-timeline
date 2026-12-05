@@ -40,7 +40,7 @@ Live at https://piecioshka.github.io/apple-devices-timeline/ 🌐
 
 ## Scope 🎯
 
-Coverage starts on 8 January 2008 with the Mac Pro and Xserve of that year and runs to Apple's latest announcement. Every device belongs to one of ten categories:
+Coverage starts on 2008-01-08 with the Mac Pro and Xserve of that year and runs to Apple's latest announcement. Every device belongs to one of ten categories:
 
 | Category | Product lines |
 | --- | --- |
