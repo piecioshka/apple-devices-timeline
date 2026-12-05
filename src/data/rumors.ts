@@ -195,4 +195,17 @@ export const rumors: Rumor[] = [
     },
     sources: ['Bloomberg'],
   },
+  {
+    id: 'macbook-pro-14-m7',
+    name: 'MacBook Pro 14-inch (M7)',
+    category: 'mac',
+    line: 'MacBook Pro',
+    thumbnail: 'macbook',
+    expectedAt: '2027-H1',
+    summary: {
+      en: 'The entry 14-inch model moves to the design the PROLED XDR model introduced, with the first M7 chip.',
+      pl: 'Podstawowy model 14-calowy dostaje obudowę wprowadzoną przez model z PROLED XDR i pierwszy czip M7.',
+    },
+    sources: ['Bloomberg'],
+  },
 ];
